@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>王艺霏 · AIGC 视觉设计作品集</title>
+<style>
+  :root{
+    --bg:#F6F4EF;
+    --surface:#FFFFFF;
+    --ink:#1B1A18;
+    --muted:#6E6A62;
+    --line:#E4DFD6;
+    --accent:#C4642C;
+    --accent-soft:#F5E7DA;
+    --blue:#2E4A62;
+    --blue-soft:#E7EDF1;
+    --green:#4F6B54;
+    --shadow:0 12px 40px rgba(40,32,24,.07);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.7;-webkit-font-smoothing:antialiased;
+  }
+  img{display:block;width:100%;height:100%;object-fit:cover}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+  /* demo notice */
+  .demo-notice{
+    background:#2B2926;color:#F6F4EF;text-align:center;
+    font-size:12px;letter-spacing:.06em;padding:8px 16px;
+  }
+  .demo-notice button{
+    background:none;border:1px solid #6E6A62;color:#F6F4EF;
+    font-size:11px;padding:2px 10px;border-radius:20px;margin-left:10px;cursor:pointer;
+  }
+
+  /* nav */
+  nav{
+    position:sticky;top:0;z-index:50;background:rgba(246,244,239,.92);
+    backdrop-filter:blur(12px);border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.04em}
+  .brand-mark{
+    width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;
+    display:grid;place-items:center;font-size:15px;
+  }
+  .nav-links{display:flex;gap:26px;font-size:13px;color:var(--muted)}
+  .nav-links a:hover{color:var(--accent)}
+  .nav-cta{
+    background:var(--ink);color:#fff;padding:9px 18px;border-radius:30px;font-size:13px;
+  }
+  .nav-cta:hover{background:var(--accent)}
+
+  /* hero */
+  .hero{padding:96px 0 72px;position:relative;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:60px;align-items:center}
+  .eyebrow{
+    display:inline-block;font-size:12px;letter-spacing:.18em;color:var(--accent);
+    border:1px solid var(--accent);padding:5px 12px;border-radius:30px;margin-bottom:22px;
+  }
+  h1{font-size:clamp(44px,6vw,76px);line-height:1.08;letter-spacing:-.03em;font-weight:750}
+  h1 em{font-style:normal;color:var(--accent)}
+  .hero-sub{font-size:18px;color:var(--muted);margin-top:24px;max-width:560px}
+  .hero-sub strong{color:var(--ink);font-weight:600}
+  .hero-actions{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
+  .btn{
+    display:inline-block;padding:13px 24px;border-radius:8px;font-size:14px;font-weight:600;
+    transition:.2s;
+  }
+  .btn-dark{background:var(--ink);color:#fff}
+  .btn-dark:hover{background:var(--accent);transform:translateY(-2px)}
+  .btn-line{border:1px solid var(--line);background:var(--surface)}
+  .btn-line:hover{border-color:var(--ink);transform:translateY(-2px)}
+  .hero-visual{
+    position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/3;
+    box-shadow:var(--shadow);
+  }
+  .hero-visual::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(160deg,rgba(27,26,24,0) 40%,rgba(27,26,24,.32) 100%);
+    pointer-events:none;
+  }
+  .hero-badge{
+    position:absolute;bottom:14px;left:14px;z-index:2;background:rgba(255,255,255,.92);
+    padding:8px 12px;border-radius:6px;font-size:11px;letter-spacing:.08em;
+  }
+  .stats{display:flex;gap:48px;margin-top:56px;padding-top:28px;border-top:1px solid var(--line)}
+  .stat b{display:block;font-size:28px;letter-spacing:-.02em}
+  .stat span{font-size:12px;color:var(--muted)}
+
+  /* sections */
+  section{padding:88px 0;border-top:1px solid var(--line)}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:36px;gap:24px}
+  .sec-num{font-size:12px;color:var(--accent);letter-spacing:.2em;font-weight:700}
+  h2{font-size:clamp(28px,3.4vw,42px);letter-spacing:-.02em;line-height:1.2;margin-top:8px}
+  .sec-desc{color:var(--muted);font-size:14px;max-width:420px;text-align:right}
+  .tag{
+    display:inline-block;font-size:11px;padding:4px 10px;border-radius:20px;
+    background:var(--accent-soft);color:var(--accent);margin:2px 4px 2px 0;
+  }
+  .tag.blue{background:var(--blue-soft);color:var(--blue)}
+
+  /* 01 visual system */
+  .split{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:start}
+  .frame{border-radius:14px;overflow:hidden;box-shadow:var(--shadow);background:#ddd}
+  .frame img{aspect-ratio:3/2}
+  .caption{font-size:12px;color:var(--muted);margin-top:10px}
+  .spec-list{border-top:1px solid var(--line)}
+  .spec{
+    display:grid;grid-template-columns:100px 1fr;gap:16px;
+    padding:15px 0;border-bottom:1px solid var(--line);font-size:14px;
+  }
+  .spec dt{color:var(--muted);font-size:12px;padding-top:3px}
+  .spec dd{line-height:1.6}
+  .prompt-stack{margin-top:26px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px}
+  .prompt-stack h4{font-size:13px;margin-bottom:14px;letter-spacing:.06em}
+  .layer{
+    display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:6px;
+    background:var(--bg);margin-bottom:6px;font-size:12px;
+  }
+  .layer i{
+    width:22px;height:22px;border-radius:50%;background:var(--accent-soft);color:var(--accent);
+    font-style:normal;font-size:11px;display:grid;place-items:center;font-weight:700;flex:none;
+  }
+
+  /* 02 storyboard */
+  .storyboard-frame img{aspect-ratio:16/10}
+  .video-showcase{
+    display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:center;
+    margin-top:26px;background:var(--surface);border:1px solid var(--line);
+    border-radius:14px;padding:20px;box-shadow:var(--shadow);
+  }
+  .video-frame{border-radius:10px;overflow:hidden;background:#22201E;aspect-ratio:16/9}
+  .video-frame video{display:block;width:100%;height:100%;object-fit:cover}
+  .video-info h4{font-size:19px;margin:12px 0 8px}
+  .video-info p{font-size:13px;color:var(--muted)}
+  .video-info .video-note{font-size:12px;color:var(--accent);margin-top:10px}
+  .final-cut{
+    display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:center;
+    background:var(--ink);color:#F6F4EF;border-radius:14px;padding:20px;margin-bottom:24px;
+    box-shadow:var(--shadow);
+  }
+  .final-cut-video{border-radius:10px;overflow:hidden;background:#000;aspect-ratio:16/9}
+  .final-cut-video video{display:block;width:100%;height:100%;object-fit:cover}
+  .final-cut-info h4{font-size:22px;margin:12px 0 8px}
+  .final-cut-info p{font-size:13px;color:#C9C3BA}
+  .final-cut-info .tag{background:rgba(196,100,44,.22);color:#E79B6A}
+  .final-cut-meta{display:flex;flex-direction:column;gap:6px;margin:16px 0;font-size:12px;color:#D8D2C9}
+  .final-cut-meta span::before{content:"✓ ";color:#E79B6A}
+  .final-cut-info .video-note{font-size:12px;color:#9E978C}
+  .shot-player{
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;
+    padding:18px;box-shadow:var(--shadow);
+  }
+  .player-main{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#22201E}
+  .player-main img{transition:opacity .25s ease}
+  .player-main img.fade{opacity:.35}
+  .player-overlay{
+    position:absolute;left:14px;bottom:14px;background:rgba(27,26,24,.78);color:#fff;
+    padding:8px 13px;border-radius:6px;font-size:12px;letter-spacing:.06em;
+    display:flex;gap:14px;align-items:center;
+  }
+  .player-dur{color:#C9B9A9;font-variant-numeric:tabular-nums}
+  .player-meta{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 2px 14px}
+  .player-meta h4{font-size:18px}
+  .player-meta p{font-size:13px;color:var(--muted);margin-top:3px}
+  .player-meta .en{display:block;font-size:12px;font-style:italic;color:var(--accent);margin-top:6px}
+  .player-thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .thumb{
+    position:relative;border:2px solid transparent;border-radius:8px;overflow:hidden;
+    aspect-ratio:16/9;padding:0;cursor:pointer;background:#ddd;transition:transform .2s,border-color .2s;
+  }
+  .thumb img{width:100%;height:100%;object-fit:cover}
+  .thumb span{
+    position:absolute;top:6px;left:6px;background:rgba(27,26,24,.75);color:#fff;
+    font-size:10px;padding:2px 7px;border-radius:4px;
+  }
+  .thumb:hover{transform:translateY(-2px)}
+  .thumb.active{border-color:var(--accent)}
+  .shot-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
+  .shot{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
+  .shot b{display:block;font-size:13px;color:var(--accent);margin-bottom:6px}
+  .shot p{font-size:12px;color:var(--muted);line-height:1.6}
+  .shot .en{display:block;margin-top:8px;color:var(--ink);font-size:12px;font-style:italic}
+  .scene-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
+  .scene-grid .frame img{aspect-ratio:16/9}
+
+  /* 03 qc */
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .compare .frame img{aspect-ratio:16/9}
+  .compare .before img{filter:saturate(.45) contrast(.82) brightness(1.12) blur(1.2px)}
+  .compare-label{
+    display:inline-block;font-size:11px;padding:3px 9px;border-radius:4px;
+    background:#EBE7E0;color:var(--muted);margin-bottom:8px;
+  }
+  .compare-label.after{background:var(--accent-soft);color:var(--accent)}
+  .qc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+  .qc-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px}
+  .qc-card b{font-size:14px}
+  .qc-card p{font-size:12px;color:var(--muted);margin-top:6px}
+
+  /* 04 post */
+  .post-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start}
+  .timeline{background:#22201E;border-radius:12px;padding:18px;box-shadow:var(--shadow)}
+  .tl-head{display:flex;justify-content:space-between;color:#A8A29A;font-size:10px;margin-bottom:12px;letter-spacing:.1em}
+  .track{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+  .track-name{width:52px;color:#A8A29A;font-size:10px;flex:none}
+  .track-lane{position:relative;flex:1;height:32px;background:#302E2B;border-radius:4px;overflow:hidden}
+  .clip{position:absolute;height:100%;border-radius:3px;font-size:10px;color:#fff;display:flex;align-items:center;padding:0 8px;white-space:nowrap;overflow:hidden}
+  .c1{left:0;width:24%;background:#9A6B45}
+  .c2{left:25%;width:22%;background:#7C5C8E}
+  .c3{left:48%;width:26%;background:#9A6B45}
+  .c4{left:75%;width:25%;background:#7C5C8E}
+  .c5{left:0;width:38%;background:#3F6E7C}
+  .c6{left:40%;width:32%;background:#3F6E7C}
+  .c7{left:74%;width:26%;background:#3F6E7C}
+  .c8{left:0;width:100%;background:#5C6B4E;opacity:.85}
+  .c9{left:0;width:100%;background:#8A6A3E;opacity:.75}
+  .playhead{position:absolute;left:58%;top:0;bottom:0;width:2px;background:#E07A45;z-index:3}
+  .deliver{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:12px}
+  .deliver b{font-size:13px}
+  .deliver p{font-size:12px;color:var(--muted);margin-top:4px}
+
+  /* 05 teaching */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .kc{
+    background:var(--surface);border:1px solid var(--line);border-radius:12px;
+    overflow:hidden;box-shadow:var(--shadow);
+  }
+  .kc-top{height:8px;background:var(--accent)}
+  .kc.b .kc-top{background:var(--blue)}
+  .kc.g .kc-top{background:var(--green)}
+  .kc-body{padding:22px}
+  .kc-kicker{font-size:10px;letter-spacing:.16em;color:var(--muted)}
+  .kc h3{font-size:22px;margin:10px 0;letter-spacing:-.01em}
+  .kc p{font-size:13px;color:var(--muted)}
+  .kc-example{
+    margin-top:14px;padding:12px;background:var(--bg);border-radius:6px;
+    font-size:12px;line-height:1.9;
+  }
+  .kc-example span{color:var(--accent);font-weight:600}
+  .kc.b .kc-example span{color:var(--blue)}
+  .kc.g .kc-example span{color:var(--green)}
+  .layout-note{
+    margin-top:24px;background:var(--surface);border:1px dashed var(--line);
+    border-radius:10px;padding:18px;font-size:13px;color:var(--muted);
+  }
+  .layout-note b{color:var(--ink)}
+
+  /* 06 workflow */
+  .flow{
+    display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;margin-bottom:26px;
+  }
+  .flow-step{
+    flex:1;min-width:140px;background:var(--surface);border:1px solid var(--line);
+    border-radius:10px;padding:16px;position:relative;
+  }
+  .flow-step:not(:last-child)::after{
+    content:"→";position:absolute;right:-14px;top:50%;transform:translateY(-50%);
+    color:var(--accent);font-size:16px;z-index:2;
+  }
+  .flow-step b{font-size:13px;display:block}
+  .flow-step span{font-size:11px;color:var(--muted)}
+  .code{
+    background:#22201E;color:#E9E3DA;border-radius:12px;padding:22px;
+    font-family:Consolas,"SF Mono",Menlo,monospace;font-size:12px;line-height:1.85;
+    overflow-x:auto;
+  }
+  .code .k{color:#E9A06B}
+  .code .s{color:#9EC59A}
+  .code .c{color:#8A857D}
+  .sop{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+  .sop div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
+  .sop b{font-size:12px;color:var(--accent);letter-spacing:.08em}
+  .sop p{font-size:12px;color:var(--muted);margin-top:6px}
+
+  /* about */
+  .about{background:var(--surface)}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+  .about h3{font-size:24px;margin-bottom:14px}
+  .about p{font-size:14px;color:var(--muted);margin-bottom:16px}
+  .skill-col h4{font-size:12px;color:var(--muted);letter-spacing:.12em;margin:18px 0 8px}
+  .contact-box{
+    border:1px solid var(--line);border-radius:12px;padding:22px;margin-top:20px;
+  }
+  .contact-box p{font-size:13px;margin-bottom:8px}
+  footer{
+    background:#22201E;color:#B9B3AA;text-align:center;padding:28px 20px;font-size:12px;
+  }
+  footer b{color:#F6F4EF}
+
+  @media(max-width:900px){
+    .hero-grid,.split,.post-grid,.about-grid,.video-showcase,.final-cut{grid-template-columns:1fr}
+    .shot-grid,.cards,.sop,.player-thumbs{grid-template-columns:repeat(2,1fr)}
+    .qc-grid{grid-template-columns:1fr}
+    .sec-desc{text-align:left}
+    .sec-head{flex-direction:column;align-items:flex-start}
+    .stats{gap:28px}
+    .nav-links{display:none}
+  }
+  @media(max-width:600px){
+    .wrap{padding:0 18px}
+    section{padding:64px 0}
+    .shot-grid,.cards,.sop,.scene-grid,.compare{grid-template-columns:1fr}
+    .flow-step:not(:last-child)::after{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-notice" id="demoNotice">
+  演示版作品集 · 配图为 AI 生成样片，投递前请替换为本人真实作品并补充联系方式
+  <button onclick="document.getElementById('demoNotice').remove()">我知道了</button>
+</div>
+
+<nav>
+  <div class="wrap nav-inner">
+    <a href="#top" class="brand"><span class="brand-mark">霏</span> 王艺霏 <span style="font-weight:400;color:var(--muted)">/ AIGC 视觉设计</span></a>
+    <div class="nav-links">
+      <a href="#system">视觉体系</a>
+      <a href="#storyboard">AI 分镜</a>
+      <a href="#qc">素材校验</a>
+      <a href="#post">视频后期</a>
+      <a href="#teaching">教学版式</a>
+      <a href="#workflow">自动化工作流</a>
+    </div>
+    <a href="#contact" class="nav-cta">联系我</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">AIGC VISUAL DESIGN PORTFOLIO · 2026</span>
+        <h1>把镜头叙事<br>拆成<em>可复用</em>的<br>视觉工作流</h1>
+        <p class="hero-sub">
+          面向英语课程的内容视觉设计：以<strong>标准化视觉体系</strong>锁定角色与场景，
+          用<strong>分层提示词 + Codex 批处理</strong>产出成套分镜与素材，
+          再完成<strong>素材校验、视频合成与教学版式</strong>的全链路交付。
+        </p>
+        <div class="hero-actions">
+          <a href="#storyboard" class="btn btn-dark">查看分镜作品 →</a>
+          <a href="#workflow" class="btn btn-line">看自动化工作流</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="assets/Live_action_photorealistic_cin_2026-12-20T06-08-39.png" alt="英语故事 AI 分镜样片">
+        <span class="hero-badge">A DAY AT SCHOOL · 分镜样片</span>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>5</b><span>作品模块</span></div>
+      <div class="stat"><b>4</b><span>分层提示词层级</span></div>
+      <div class="stat"><b>1</b><span>Codex 批处理工作流</span></div>
+      <div class="stat"><b>17s</b><span>动态镜头样片</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="system">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="sec-num">01 / VISUAL SYSTEM</div><h2>标准化视觉体系</h2></div>
+      <p class="sec-desc">先定基准再批量生产：角色三视图、场景光照、镜头尺度全部固化成参数，避免系列内容越做越散。</p>
+    </div>
+    <div class="split">
+      <div>
+        <div class="frame"><img src="assets/Photorealistic_character_desig_2026-12-20T06-06-50.png" alt="角色设定三视图"></div>
+        <p class="caption">角色基准样片 · 正 / 侧 / 背三视图统一发型、校服与材质</p>
+      </div>
+      <div>
+        <dl class="spec-list">
+          <div class="spec"><dt>角色锚定</dt><dd>11 岁女主角的脸型、短发、深蓝校服 + 红领巾；以固定 seed 与三视图作参考图锁定，杜绝跨镜头形象漂移。</dd></div>
+          <div class="spec"><dt>场景基准</dt><dd>校门、走廊、教室三类主场景；统一「清晨暖光 + 自然色温」光照脚本，避免场景间光影断层。</dd></div>
+          <div class="spec"><dt>镜头尺度</dt><dd>远景建立空间 / 中景交代动作 / 特写承接情绪；每镜头限定 3–5 秒，符合英文配音断句。</dd></div>
+          <div class="spec"><dt>输出参数</dt><dd>16:9、35mm 镜头感、统一 LUT；全片共用一套色调与颗粒强度。</dd></div>
+        </dl>
+        <div class="prompt-stack">
+          <h4>分层提示词库 · PROMPT STACK</h4>
+          <div class="layer"><i>1</i> 全局风格层 — 写实质感 / 35mm / 暖调电影感</div>
+          <div class="layer"><i>2</i> 角色锚定层 — 固定人物描述 + 参考图 + seed</div>
+          <div class="layer"><i>3</i> 场景光照层 — 场景模板 + 时段光位 + 色温</div>
+          <div class="layer"><i>4</i> 镜头语言层 — 景别 / 机位 / 运动 / 时长</div>
+        </div>
+        <div style="margin-top:16px">
+          <span class="tag">写实统一</span><span class="tag">参考图锁定</span><span class="tag">seed 管理</span><span class="tag blue">提示词分层</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="storyboard">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="sec-num">02 / STORYBOARD</div><h2>AI 分镜与场景素材</h2></div>
+      <p class="sec-desc">「A Day at School」英语故事短片：以镜头叙事逻辑串联主线，批量生成后再人工筛选用镜。</p>
+    </div>
+    <div class="final-cut">
+      <div class="final-cut-video">
+        <video controls playsinline preload="metadata" poster="assets/shots/Photorealistic_live_action_cin_2026-12-20T07-08-06.png">
+          <source src="videos/a_day_at_school_smooth.mp4" type="video/mp4">
+          你的浏览器不支持视频播放。
+        </video>
+      </div>
+      <div class="final-cut-info">
+        <span class="tag">动态镜头样片 · 17s / 720P</span>
+        <h4>A Day at School · 动态画面</h4>
+        <p>4 个 AI 动态镜头（人物走动、镜头推进、光影流动）以 1 秒交叉淡化衔接，避免场景跳变。纯画面演示，聚焦动态镜头本身的质感与叙事连贯性。</p>
+        <div class="final-cut-meta">
+          <span>画面 · 4 段 AI 动态镜头</span>
+          <span>转场 · 1 秒交叉淡化</span>
+          <span>规格 · 1280×720 / 25fps</span>
+        </div>
+        <p class="video-note">样片演示，正式成片在 AE / 剪映中完成调色与精修。</p>
+      </div>
+    </div>
+    <div class="shot-player">
+      <div class="player-main">
+        <img id="shotImage" src="assets/shots/Photorealistic_live_action_cin_2026-12-20T07-08-06.png" alt="当前镜头画面">
+        <div class="player-overlay"><span id="shotBadge">SHOT 01 · 远景</span> <span class="player-dur" id="shotDur">00:00–00:04</span></div>
+      </div>
+      <div class="player-meta">
+        <div>
+          <h4 id="shotTitle">清晨校门</h4>
+          <p id="shotDesc">主角从人群走向校园，建立时间与空间。</p>
+          <span class="en" id="shotEn">"I go to school at seven."</span>
+        </div>
+        <button id="playBtn" class="btn btn-dark">▶ 自动播放</button>
+      </div>
+      <div class="player-thumbs">
+        <button class="thumb active" data-i="0"><img src="assets/shots/Photorealistic_live_action_cin_2026-12-20T07-08-06.png" alt="镜头1"><span>01</span></button>
+        <button class="thumb" data-i="1"><img src="assets/shots/Photorealistic_live_action_cin_2026-12-20T07-12-47.png" alt="镜头2"><span>02</span></button>
+        <button class="thumb" data-i="2"><img src="assets/shots/Photorealistic_live_action_cin_2026-12-20T07-13-07.png" alt="镜头3"><span>03</span></button>
+        <button class="thumb" data-i="3"><img src="assets/shots/Photorealistic_live_action_cin_2026-12-20T07-13-24.png" alt="镜头4"><span>04</span></button>
+      </div>
+    </div>
+    <p class="caption">下方为逐镜拆解：点击缩略图切换镜头，或点「自动播放」按 3 秒/镜头轮播 · 上方动态成片由这 4 张首帧图生成动态镜头后剪接而成</p>
+    <div class="scene-grid">
+      <div><div class="frame"><img src="assets/Photorealistic_cinematic_wide__2026-12-20T06-06-51.png" alt="教室场景"></div><p class="caption">场景素材 · 教室 / 晨光 / 统一木质色调</p></div>
+      <div><div class="frame"><img src="assets/Photorealistic_cinematic_inter_2026-12-20T06-06-46.png" alt="图书馆场景"></div><p class="caption">场景素材 · 图书馆 / 午后 / 同一 LUT 输出</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="qc">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="sec-num">03 / QUALITY CONTROL</div><h2>素材校验与质感统一</h2></div>
+      <p class="sec-desc">批量生成只是第一步。逐镜校验并回修，才是「系列内容视觉统一」真正花时间的地方。</p>
+    </div>
+    <div class="compare">
+      <div>
+        <span class="compare-label">BEFORE · 生成原片常见问题</span>
+        <div class="frame before"><img src="assets/Photorealistic_cinematic_inter_2026-12-20T06-06-46.png" alt="修复前示意"></div>
+        <p class="caption">示意：色彩灰、对比弱、边缘发虚——对应光影断层与画面漂移。</p>
+      </div>
+      <div>
+        <span class="compare-label after">AFTER · 校验后统一质感</span>
+        <div class="frame"><img src="assets/Photorealistic_cinematic_inter_2026-12-20T06-06-46.png" alt="修复后示意"></div>
+        <p class="caption">统一色温与对比，人物与场景在同一套光照逻辑下呈现。</p>
+      </div>
+    </div>
+    <div class="qc-grid">
+      <div class="qc-card"><b>形象漂移</b><p>对照三视图与 seed 复生成，必要时以参考图重绘关键帧。</p></div>
+      <div class="qc-card"><b>光影断层</b><p>按场景光照脚本统一光位与色温，后期用同一 LUT 拉齐。</p></div>
+      <div class="qc-card"><b>构图失真</b><p>筛掉畸变镜头，按 16:9 安全框重裁，保证字幕与配音空间。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="post">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="sec-num">04 / POST PRODUCTION</div><h2>视频后期与配音合成</h2></div>
+      <p class="sec-desc">AI 素材进 AE / 剪映后，按英文配音节奏做剪辑、调色与动态合成，输出合规课程成片。</p>
+    </div>
+    <div class="post-grid">
+      <div class="timeline">
+        <div class="tl-head"><span>TIMELINE · A DAY AT SCHOOL</span><span>00:00 — 00:30</span></div>
+        <div class="track"><span class="track-name">V1 画面</span><div class="track-lane"><span class="clip c1">S1 校门</span><span class="clip c2">S2 走廊</span><span class="clip c3">S3 特写</span><span class="clip c4">S4 教室</span></div></div>
+        <div class="track"><span class="track-name">V2 图文</span><div class="track-lane"><span class="clip c5">词汇卡</span><span class="clip c6">句型卡</span><span class="clip c7">练习卡</span></div></div>
+        <div class="track"><span class="track-name">A1 配音</span><div class="track-lane"><span class="clip c8">EN VO · 按断句对齐镜头</span></div></div>
+        <div class="track"><span class="track-name">A2 音乐</span><div class="track-lane"><span class="clip c9">BGM · 统一响度</span></div></div>
+        <div class="track"><span class="track-name">FX</span><div class="track-lane" style="background:#302E2B"></div></div>
+        <div class="playhead"></div>
+      </div>
+      <div>
+        <div class="deliver"><b>剪辑节奏</b><p>每个镜头 3–5 秒，卡在英文句子起落点；转场只用硬切与短叠化，保持教学片的可读性。</p></div>
+        <div class="deliver"><b>调色与动态</b><p>统一 LUT + 轻微颗粒；AE 做缓慢推拉与文字动态，不抢画面注意力。</p></div>
+        <div class="deliver"><b>成片规范</b><p>16:9 / 1080p / H.264，字幕安全区预留，英文配音与字幕逐句校对后交付。</p></div>
+        <div style="margin-top:16px">
+          <span class="tag blue">AE</span><span class="tag blue">剪映</span><span class="tag">调色 LUT</span><span class="tag">音画同步</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="teaching">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="sec-num">05 / TEACHING GRAPHICS</div><h2>教学图文与知识点卡片</h2></div>
+      <p class="sec-desc">针对课程文字讲解模块，用 Illustrator / Figma 设计知识点卡片与版式，保证整套课程视觉一致。</p>
+    </div>
+    <div class="cards">
+      <div class="kc">
+        <div class="kc-top"></div>
+        <div class="kc-body">
+          <div class="kc-kicker">VOCABULARY · 01</div>
+          <h3>school</h3>
+          <p>名词 · /skuːl/</p>
+          <div class="kc-example">a place where children go to learn<br><span>I go to school at seven.</span></div>
+        </div>
+      </div>
+      <div class="kc b">
+        <div class="kc-top"></div>
+        <div class="kc-body">
+          <div class="kc-kicker">GRAMMAR · 02</div>
+          <h3>Present Simple</h3>
+          <p>一般现在时 · 习惯性动作</p>
+          <div class="kc-example">I <span>go</span> to school every day.<br>She <span>goes</span> to school at seven.</div>
+        </div>
+      </div>
+      <div class="kc g">
+        <div class="kc-top"></div>
+        <div class="kc-body">
+          <div class="kc-kicker">PRACTICE · 03</div>
+          <h3>Fill in the blank</h3>
+          <p>课堂练习 · 即时反馈</p>
+          <div class="kc-example">He ___ to school at seven.<br>a. go &nbsp; b. <span>goes</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="layout-note">
+      <b>版式规范：</b> 统一 8pt 栅格、左对齐标题、强调色只用于关键词；卡片与视频画面共用同一套色卡和字体层级，
+      导出 Figma 组件后可直接批量替换文案，适配不同课时。
+    </div>
+    <div style="margin-top:16px">
+      <span class="tag">Illustrator</span><span class="tag">Figma</span><span class="tag blue">组件化</span><span class="tag blue">栅格系统</span>
+    </div>
+  </div>
+</section>
+
+<section id="workflow">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="sec-num">06 / AUTOMATION</div><h2>Codex 批量工作流与 SOP</h2></div>
+      <p class="sec-desc">把重复劳动交给脚本：从分镜表到素材归档形成闭环，持续提升课程批量生产效率。</p>
+    </div>
+    <div class="flow">
+      <div class="flow-step"><b>01 分镜表</b><span>课程脚本 → 结构化镜头清单</span></div>
+      <div class="flow-step"><b>02 提示词拼装</b><span>四层模板按镜头填充</span></div>
+      <div class="flow-step"><b>03 批量生成</b><span>并发调用 + 失败重试</span></div>
+      <div class="flow-step"><b>04 一致性校验</b><span>seed / 参考图 / 人工复核</span></div>
+      <div class="flow-step"><b>05 归档复用</b><span>命名规范 + 参数表 + SOP</span></div>
+    </div>
+    <div class="code"><span class="c"># 批量分镜素材生成 · 工作流示意（可替换为真实脚本）</span>
+<span class="k">import</span> json, asyncio
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+
+SHOTS = json.loads(Path(<span class="s">"shots.json"</span>).read_text(<span class="s">"utf-8"</span>))
+STYLE = <span class="s">"photorealistic, 35mm, warm cinematic light, 16:9"</span>
+
+<span class="k">def</span> build_prompt(shot):
+    <span class="k">return</span> <span class="s">" | "</span>.join([
+        STYLE,                       <span class="c"># 全局风格层</span>
+        shot[<span class="s">"character"</span>],             <span class="c"># 角色锚定层</span>
+        shot[<span class="s">"scene_light"</span>],          <span class="c"># 场景光照层</span>
+        shot[<span class="s">"camera"</span>],              <span class="c"># 镜头语言层</span>
+    ])
+
+<span class="k">async def</span> main():
+    <span class="k">for</span> shot <span class="k">in</span> SHOTS:
+        prompt = build_prompt(shot)
+        <span class="c"># generate(prompt, seed=shot["seed"], ref=shot["ref"])</span>
+        <span class="c"># validate() → 通过后按 lesson/shot/version 命名归档</span>
+        Path(<span class="s">f"assets/{shot['id']}.json"</span>).write_text(
+            json.dumps({<span class="s">"prompt"</span>: prompt, **shot}, ensure_ascii=<span class="k">False</span>, indent=<span class="s">2</span>))
+
+asyncio.run(main())</div>
+    <div class="sop">
+      <div><b>ASSET NAMING</b><p>lesson01_shot03_v02.png — 课时 / 镜头 / 版本，一眼可追溯。</p></div>
+      <div><b>PARAMETER LEDGER</b><p>每镜头留存 seed、参考图、提示词与 LUT 参数，便于复现与返修。</p></div>
+      <div><b>SOP CHECKLIST</b><p>生成 → 三视图比对 → 光影检查 → 构图复核 → 归档，五步逐项打勾。</p></div>
+    </div>
+    <div style="margin-top:18px">
+      <span class="tag">Codex 批处理</span><span class="tag">并发 + 重试</span><span class="tag blue">参数留痕</span><span class="tag blue">SOP 复用</span>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="about">
+  <div class="wrap about-grid">
+    <div>
+      <div class="sec-num">ABOUT</div>
+      <h3>关于我</h3>
+      <p>建筑学背景，习惯用「先定体系、再批量落地」的方式做设计；对画面审美、空间与镜头叙事敏感，能把一套视觉规范拆成可执行的参数与脚本。</p>
+      <p>关注 AIGC 在内容生产里的真实落地：不是单张好看的图，而是一整套能稳定复用的产出流程。</p>
+      <div class="contact-box">
+        <p><b>意向岗位：</b>AIGC 视觉设计 / AI 分镜与课程视觉制作</p>
+        <p><b>邮箱：</b>请填写你的邮箱</p>
+        <p><b>所在地：</b>北京（可到场 / 可远程）</p>
+      </div>
+    </div>
+    <div class="skill-col">
+      <h4>视觉与工具</h4>
+      <span class="tag">写实质感把控</span><span class="tag">镜头叙事</span><span class="tag">Photoshop</span><span class="tag blue">Illustrator / Figma</span><span class="tag blue">AE / 剪映</span>
+      <h4>AIGC 与自动化</h4>
+      <span class="tag">主流图像 / 视频生成模型</span><span class="tag">分层提示词库</span><span class="tag">Codex 批处理工作流</span><span class="tag blue">Python 脚本</span>
+      <h4>交付物</h4>
+      <span class="tag">角色 / 场景资产包</span><span class="tag">成套故事分镜</span><span class="tag">课程成片</span><span class="tag blue">知识点卡片</span><span class="tag blue">视觉 SOP</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <b>王艺霏 · AIGC 视觉设计作品集</b>　|　用体系做视觉，用工作流做规模
+</footer>
+
+<script>
+(function(){
+  var SHOTS = [
+    {img:"assets/shots/Photorealistic_live_action_cin_2026-12-20T07-08-06.png", badge:"SHOT 01 · 远景", dur:"00:00–00:04", title:"清晨校门", desc:"主角从人群走向校园，建立时间与空间。", en:'"I go to school at seven."'},
+    {img:"assets/shots/Photorealistic_live_action_cin_2026-12-20T07-12-47.png", badge:"SHOT 02 · 中景", dur:"00:04–00:08", title:"校园小径", desc:"侧面跟拍行走，校服与背包细节保持一致。", en:'"My school is big and bright."'},
+    {img:"assets/shots/Photorealistic_live_action_cin_2026-12-20T07-13-07.png", badge:"SHOT 03 · 特写", dur:"00:08–00:12", title:"面部情绪", desc:"暖光打在脸侧，承接情绪，与旁白节奏对齐。", en:'"I am happy today."'},
+    {img:"assets/shots/Photorealistic_live_action_cin_2026-12-20T07-13-24.png", badge:"SHOT 04 · 俯拍", dur:"00:12–00:16", title:"走入教室", desc:"高角度进入教室，完成空间的叙事闭环。", en:'"Class begins at eight."'}
+  ];
+  var img = document.getElementById('shotImage');
+  var badge = document.getElementById('shotBadge');
+  var dur = document.getElementById('shotDur');
+  var title = document.getElementById('shotTitle');
+  var desc = document.getElementById('shotDesc');
+  var en = document.getElementById('shotEn');
+  var btn = document.getElementById('playBtn');
+  var thumbs = document.querySelectorAll('.thumb');
+  var idx = 0, timer = null;
+
+  function show(i){
+    idx = (i + SHOTS.length) % SHOTS.length;
+    var s = SHOTS[idx];
+    img.classList.add('fade');
+    window.setTimeout(function(){
+      img.src = s.img;
+      img.alt = s.title;
+      img.classList.remove('fade');
+    }, 120);
+    badge.textContent = s.badge;
+    dur.textContent = s.dur;
+    title.textContent = s.title;
+    desc.textContent = s.desc;
+    en.textContent = s.en;
+    thumbs.forEach(function(t, n){ t.classList.toggle('active', n === idx); });
+  }
+  thumbs.forEach(function(t){
+    t.addEventListener('click', function(){
+      if(timer){ window.clearInterval(timer); timer = null; btn.textContent = '▶ 自动播放'; }
+      show(parseInt(t.getAttribute('data-i'), 10));
+    });
+  });
+  btn.addEventListener('click', function(){
+    if(timer){
+      window.clearInterval(timer); timer = null; btn.textContent = '▶ 自动播放';
+    }else{
+      btn.textContent = '❚❚ 暂停';
+      show(idx + 1);
+      timer = window.setInterval(function(){ show(idx + 1); }, 3000);
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
